@@ -89,6 +89,7 @@
   width: 100%; height: 100%;
   object-fit: cover;
 }
+.item-media > img.item-image--contain { object-fit: contain; padding: .65rem; }
 /* Sem foto: o nome da categoria vira textura de tipografia */
 .item-word {
   padding: 0 .9rem .35rem;

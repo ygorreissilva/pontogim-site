@@ -97,6 +97,11 @@ function categoriaPorId(id) {
   return CATEGORIAS.find((c) => c.id === id);
 }
 
+function idGaleriaModelos(produto) {
+  const slug = produto.nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return 'galeria-modelos-' + slug;
+}
+
 /* ---------- Filtros ---------- */
 function criarFiltros() {
   const todas = [{ id: 'todos', nome: 'Todos' }, ...CATEGORIAS];
@@ -151,6 +156,7 @@ function criarCartao(produto) {
   foto.src = '../img/produtos/' + produto.imagem;
   foto.alt = produto.nome;
   foto.loading = 'lazy';
+  if (produto.imagemAjuste === 'contain') foto.classList.add('item-image--contain');
   foto.dataset.demo = '../img/demo/' + produto.imagem.replace(/\.[^.]+$/, '') + '.svg';
   foto.setAttribute('data-opcional', '');
   midia.appendChild(foto);
@@ -203,12 +209,114 @@ function criarCartao(produto) {
     verModelos.setAttribute('aria-expanded', 'false');
     verModelos.textContent = 'Ver modelos de caneca';
     corpo.append(preco, verModelos, pedir);
+  } else if (produto.modelos && produto.modelos.length) {
+    const verModelos = document.createElement('button');
+    verModelos.type = 'button';
+    verModelos.className = 'btn btn--outline-dark btn--small ver-modelos';
+    verModelos.setAttribute('aria-controls', idGaleriaModelos(produto));
+    verModelos.setAttribute('aria-expanded', 'false');
+    verModelos.textContent = produto.botaoModelos || 'Ver modelos';
+    corpo.append(preco, verModelos, pedir);
   } else {
     corpo.append(preco, pedir);
   }
 
   cartao.append(midia, corpo);
   return cartao;
+}
+
+function criarGaleriaModelos(produto) {
+  const id = idGaleriaModelos(produto);
+  const tituloId = id + '-titulo';
+  const nomeGrupo = 'modelo-' + id;
+  const galeria = document.createElement('section');
+  galeria.id = id;
+  galeria.className = 'inspiracoes-canecas';
+  galeria.hidden = true;
+  galeria.setAttribute('aria-labelledby', tituloId);
+
+  const cabecalho = document.createElement('div');
+  cabecalho.className = 'inspiracoes-head';
+  const titulo = document.createElement('h2');
+  titulo.id = tituloId;
+  titulo.textContent = 'Modelos de ' + (produto.galeriaTitulo || produto.nome.toLowerCase());
+  const ajuda = document.createElement('p');
+  ajuda.textContent = 'Escolha um modelo para consultar com a loja pelo WhatsApp.';
+  cabecalho.append(titulo, ajuda);
+
+  const grade = document.createElement('div');
+  grade.className = 'inspiracoes-grid';
+  produto.modelos.forEach((modelo) => {
+    const rotulo = document.createElement('label');
+    rotulo.className = 'inspiracao-card';
+    const opcao = document.createElement('input');
+    opcao.type = 'radio';
+    opcao.name = nomeGrupo;
+    opcao.value = modelo.nome;
+    const selo = document.createElement('span');
+    selo.className = 'inspiracao-selo';
+    selo.setAttribute('aria-hidden', 'true');
+    selo.textContent = '✓';
+    const imagem = document.createElement('img');
+    imagem.src = '../img/produtos/' + modelo.imagem;
+    imagem.alt = modelo.nome;
+    imagem.loading = 'lazy';
+    const legenda = document.createElement('span');
+    legenda.className = 'inspiracao-legenda';
+    legenda.textContent = modelo.nome;
+    const preco = document.createElement('strong');
+    preco.textContent = modelo.preco || 'Consulte o valor';
+    legenda.appendChild(preco);
+    rotulo.append(opcao, selo, imagem, legenda);
+    grade.appendChild(rotulo);
+  });
+
+  const acoes = document.createElement('div');
+  acoes.className = 'inspiracoes-acoes';
+  const status = document.createElement('p');
+  status.setAttribute('role', 'status');
+  status.setAttribute('aria-live', 'polite');
+  status.textContent = 'Selecione um modelo acima para consultar com a loja.';
+  const consultar = document.createElement('a');
+  consultar.className = 'btn btn--primary';
+  consultar.href = '#';
+  consultar.textContent = 'Consultar modelo selecionado';
+  consultar.setAttribute('aria-disabled', 'true');
+  consultar.setAttribute('tabindex', '-1');
+  consultar.addEventListener('click', (evento) => {
+    if (consultar.getAttribute('aria-disabled') === 'true') evento.preventDefault();
+  });
+  acoes.append(status, consultar);
+  galeria.append(cabecalho, grade, acoes);
+
+  galeria.addEventListener('change', (evento) => {
+    const opcao = evento.target.closest('input[type="radio"]');
+    if (!opcao) return;
+    galeria.querySelectorAll('.inspiracao-card').forEach((cartao) => {
+      cartao.classList.toggle('is-selected', cartao.querySelector('input').checked);
+    });
+    status.textContent = 'Modelo selecionado: ' + opcao.value + '.';
+    consultar.href = linkWhatsApp('Oi! Vim pelo catálogo da Ponto GIM e quero consultar este modelo de ' + produto.nome.toLowerCase() + ': ' + opcao.value + '.');
+    consultar.target = '_blank';
+    consultar.rel = 'noopener';
+    consultar.setAttribute('aria-disabled', 'false');
+    consultar.removeAttribute('tabindex');
+  });
+
+  return galeria;
+}
+
+function colocarGaleriaModelos(cartao, produto) {
+  if (!cartao || !produto.modelos || !produto.modelos.length) return;
+  const galeria = criarGaleriaModelos(produto);
+  cartao.after(galeria);
+  const botao = cartao.querySelector('.ver-modelos');
+  botao.addEventListener('click', () => {
+    galeria.hidden = !galeria.hidden;
+    botao.setAttribute('aria-expanded', String(!galeria.hidden));
+    botao.textContent = galeria.hidden ? (produto.botaoModelos || 'Ver modelos') : 'Ocultar modelos';
+    if (!galeria.hidden) galeria.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
 }
 
 function colocarGaleriaCanecas(cartao) {
@@ -234,7 +342,11 @@ function mostrar() {
   limparSelecaoCaneca();
   galeriaCanecasEl.hidden = true;
   listaEl.textContent = '';
-  itens.forEach((p) => listaEl.appendChild(criarCartao(p)));
+  itens.forEach((p) => {
+    const cartao = criarCartao(p);
+    listaEl.appendChild(cartao);
+    colocarGaleriaModelos(cartao, p);
+  });
   colocarGaleriaCanecas(listaEl.querySelector('[data-produto="canecas-personalizadas"]'));
 
   // Os cartões são criados agora, então liga WhatsApp e fotos neles

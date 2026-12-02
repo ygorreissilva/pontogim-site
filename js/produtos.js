@@ -12,7 +12,7 @@
      precoDemo  valor INVENTADO, só aparece com MODO_DEMO = true (js/comum.js). Apague quando tiver o preço real
      preco      deixe '' para mostrar "Consulte o valor". Ou escreva, ex.: 'R$ 35,00' ou 'A partir de R$ 35,00'
 
-   Lista de categorias e produtos aprovada pela loja (sem quadros personalizados).
+   Inclui produtos aprovados e novos modelos enviados pela loja.
    ========================================================== */
 
 const CATEGORIAS = [
@@ -21,9 +21,10 @@ const CATEGORIAS = [
   { id: 'adesivos',    nome: 'Adesivos e etiquetas',           bg: '#ff3d8b', fg: '#120d1f' },
   { id: 'festas',      nome: 'Convites e topos de bolo',       bg: '#2e6bff', fg: '#ffffff' },
   { id: 'banners',     nome: 'Banners',                        bg: '#ffc23d', fg: '#120d1f' },
-  { id: 'casa',        nome: 'Relógios e azulejos',            bg: '#2a2045', fg: '#ffffff' },
+  { id: 'casa',        nome: 'Casa e decoração',               bg: '#2a2045', fg: '#ffffff' },
   { id: 'acessorios',  nome: 'Mouse pads e capas de celular',  bg: '#d1349a', fg: '#ffffff' },
   { id: 'corporativo', nome: 'Para empresas',                  bg: '#e4daf7', fg: '#120d1f' },
+  { id: 'presentes',    nome: 'Presentes e acessórios',          bg: '#d1349a', fg: '#ffffff' },
 ];
 
 const PRODUTOS = [
@@ -40,7 +41,12 @@ const PRODUTOS = [
     nome: 'Copos personalizados',
     categoria: 'canecas',
     descricao: 'Copos com nome, frase ou arte do jeito que você escolher.',
-    imagem: 'copos.jpg',
+    imagem: 'copos-com-canudo.jpg',
+    galeriaTitulo: 'copos e garrafas',
+    modelos: [
+      { nome: 'Copo com canudo e alça', imagem: 'copos-com-canudo.jpg' },
+      { nome: 'Garrafa térmica personalizada', imagem: 'garrafa-termica-personalizada.jpg' },
+    ],
     prazo: '3 dias úteis',
     preco: '',
     precoDemo: 'A partir de R$ 45,00',
@@ -51,7 +57,16 @@ const PRODUTOS = [
     nome: 'Camisetas tradicionais',
     categoria: 'vestuario',
     descricao: 'Do P ao G3, com a sua foto, nome ou arte.',
-    imagem: 'camisetas.jpg',
+    imagem: 'camisetas-frases.jpg',
+    galeriaTitulo: 'camisetas tradicionais',
+    modelos: [
+      { nome: 'Camisetas com frases', imagem: 'camisetas-frases.jpg' },
+      { nome: 'Camiseta personalizada para evento', imagem: 'camiseta-cpclc.jpg' },
+      { nome: 'Camiseta preta estampada', imagem: 'camiseta-bodyk-preta.jpg' },
+      { nome: 'Camiseta preta com estampa Body K', imagem: 'camiseta-bodyk-estampa-preta.jpg' },
+      { nome: 'Modelos tradicionais e oversized', imagem: 'camisetas-basicas.jpg' },
+      { nome: 'Opções de cores', imagem: 'cores-camisetas.jpg' },
+    ],
     prazo: '3 dias úteis',
     preco: '',
     precoDemo: 'A partir de R$ 49,90',
@@ -60,7 +75,13 @@ const PRODUTOS = [
     nome: 'Baby looks e regatas',
     categoria: 'vestuario',
     descricao: 'Modelos femininos e regatas personalizados.',
-    imagem: 'baby-look-regata.jpg',
+    imagem: 'camisetas-bodyk-laranja.jpg',
+    galeriaTitulo: 'baby looks e regatas',
+    modelos: [
+      { nome: 'Modelos laranja', imagem: 'camisetas-bodyk-laranja.jpg' },
+      { nome: 'Modelos cinza', imagem: 'camisetas-bodyk-cinza.jpg' },
+      { nome: 'Modelos azuis', imagem: 'camisetas-bodyk-azul.jpg' },
+    ],
     prazo: '3 dias úteis',
     preco: '',
     precoDemo: 'A partir de R$ 54,90',
@@ -120,7 +141,12 @@ const PRODUTOS = [
     nome: 'Banners',
     categoria: 'banners',
     descricao: 'Para festas, eventos e lojas.',
-    imagem: 'banners.jpg',
+    imagem: 'banner-dia-das-criancas.jpg',
+    galeriaTitulo: 'banners e wind banners',
+    modelos: [
+      { nome: 'Banner para evento', imagem: 'banner-dia-das-criancas.jpg' },
+      { nome: 'Wind banner', imagem: 'wind-banner-academia.jpg' },
+    ],
     prazo: '5 dias úteis',
     preco: '',
     precoDemo: 'A partir de R$ 89,90',
@@ -140,7 +166,13 @@ const PRODUTOS = [
     nome: 'Azulejos personalizados',
     categoria: 'casa',
     descricao: 'Azulejo com a sua foto ou arte. Pergunte pelos tamanhos disponíveis.',
-    imagem: 'azulejos.jpg',
+    imagem: 'azulejo-pet.jpg',
+    galeriaTitulo: 'azulejos personalizados',
+    modelos: [
+      { nome: 'Azulejo com tema pet', imagem: 'azulejo-pet.jpg' },
+      { nome: 'Azulejo imantado', imagem: 'azulejo-pet-imantado.jpg' },
+      { nome: 'Azulejo de Natal', imagem: 'azulejo-natal.jpg' },
+    ],
     prazo: '5 dias úteis',
     preco: '',
     precoDemo: 'A partir de R$ 39,90',
@@ -170,7 +202,13 @@ const PRODUTOS = [
     nome: 'Brindes corporativos',
     categoria: 'corporativo',
     descricao: 'Brindes com a sua marca para clientes e equipe. Não há quantidade mínima fixa.',
-    imagem: 'brindes.jpg',
+    imagem: 'kits-caderno-caneta.jpg',
+    galeriaTitulo: 'brindes corporativos',
+    modelos: [
+      { nome: 'Kit de caderno e caneta', imagem: 'kits-caderno-caneta.jpg' },
+      { nome: 'Ecobag personalizada', imagem: 'ecobag-luzdosol.jpg' },
+      { nome: 'Ecobag com estampa natalina', imagem: 'ecobags-natal.jpg' },
+    ],
     prazo: '',
     preco: 'Orçamento personalizado',
   },
@@ -182,4 +220,22 @@ const PRODUTOS = [
     prazo: '',
     preco: 'Orçamento personalizado',
   },
+
+  // ----- Novos tipos de produto recebidos da loja -----
+  // Quadros são um tipo novo de produto sem cartão correspondente.
+  { nome: 'Quadros e placas decorativas', categoria: 'casa', descricao: 'Quadros e placas personalizados com fotos, nomes e mensagens.', imagem: 'quadro-amor-personalizado.jpg', galeriaTitulo: 'quadros e placas decorativas', modelos: [
+    { nome: 'Quadro com composição de fotos', imagem: 'quadro-amor-personalizado.jpg' },
+    { nome: 'Placa decorativa para casa', imagem: 'quadro-lar-personalizado.jpg' },
+  ], prazo: '', preco: '' },
+  // Presentes e acessórios
+  { nome: 'Porta-joias personalizado', categoria: 'presentes', descricao: 'Estojo organizador personalizado com nome, disponível em diferentes cores.', imagem: 'porta-joias-personalizado.jpg', galeriaTitulo: 'porta-joias', modelos: [
+    { nome: 'Porta-joias personalizado com nome', imagem: 'porta-joias-personalizado.jpg' },
+    { nome: 'Opções de cores', imagem: 'porta-joias-cores.jpg' },
+  ], prazo: '', preco: '' },
+  { nome: 'Nécessaire e kit de cuidados', categoria: 'presentes', descricao: 'Nécessaires personalizadas e kits de cuidados para presentear.', imagem: 'kit-banho-personalizado.jpg', galeriaTitulo: 'nécessaires e kits de cuidados', modelos: [
+    { nome: 'Kit de cuidados personalizado', imagem: 'kit-banho-personalizado.jpg' },
+    { nome: 'Nécessaires em várias cores', imagem: 'necessaires-cores.jpg' },
+  ], prazo: '', preco: '' },
+  { nome: 'Bolinhas acrílicas personalizadas', categoria: 'presentes', descricao: 'Enfeites para árvore com foto ou arte. 1 un.: R$ 8,00; 3 un.: R$ 20,00; 5 un.: R$ 32,00; 10 un.: R$ 60,00.', imagem: 'bolinha-acrilico-personalizada.jpg', imagemAjuste: 'contain', prazo: '', preco: '' },
+  { nome: 'Polaroids personalizadas para árvore', categoria: 'presentes', descricao: 'Fotos no estilo Polaroid com fita para pendurar na árvore de Natal.', imagem: 'polaroids-natal-anuncio.jpg', prazo: '', preco: '' },
 ];
