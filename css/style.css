@@ -83,7 +83,10 @@ ul, ol { padding: 0; list-style: none; }
 .btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
 .btn--primary {
-  background: var(--grad);
+  background-color: var(--orange);
+  background-image: var(--grad);
+  background-origin: border-box;
+  background-clip: border-box;
   color: var(--ink);
   box-shadow: 0 8px 24px rgba(255, 61, 139, .28);
 }
