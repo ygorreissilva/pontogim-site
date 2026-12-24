@@ -143,6 +143,10 @@
   /* Filtros em uma linha deslizável no celular */
   .filtros { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: .4rem; scrollbar-width: thin; }
   .chip { flex: none; }
+  .item-body { gap: .5rem; padding: 1.15rem; }
+  .item h3 { font-size: 1.25rem; }
+  .item-desc { font-size: 1.03rem; line-height: 1.55; }
+  .item-body .btn { min-height: 48px; }
 }
 
 /* Galeria de modelos enviados pela loja */
@@ -180,7 +184,7 @@
   .page-head { padding: 2.5rem 0 2rem; }
   .page-head h1 { font-size: clamp(2.5rem, 11vw, 3.5rem); }
   .page-head p { font-size: 1rem; }
-  .catalogo { padding: 1.5rem 0 3rem; }
+  .catalogo { padding: 2rem 0 3.5rem; }
   .filtros-bar { gap: .55rem; margin-bottom: 1.1rem; }
   .contagem { font-size: .9rem; }
   .chip { min-height: 44px; }

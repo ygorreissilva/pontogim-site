@@ -554,6 +554,7 @@ textarea:focus-visible { outline-offset: 1px; border-color: transparent; }
   text-decoration: none;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
 }
+.mobile-dock { display: none; }
 
 /* ---------- Responsivo ---------- */
 @media (max-width: 960px) {
@@ -586,6 +587,62 @@ textarea:focus-visible { outline-offset: 1px; border-color: transparent; }
   .logo-name { font-size: 1rem; }
 }
 
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 2rem); }
+  .hero { padding-block: 3.25rem 3.75rem; }
+  .hero-lead { font-size: 1.1rem; line-height: 1.55; }
+  .hero-actions { gap: .75rem; }
+  .hero-actions > .btn { min-height: 50px; }
+  .section { padding-block: 3.5rem; }
+  .section-head p { font-size: 1.05rem; line-height: 1.55; }
+  .tiles { gap: 1rem; }
+  .tile { padding: 1.25rem; }
+  .tile p { font-size: 1.05rem; line-height: 1.55; }
+  .tile .btn { min-height: 48px; }
+  .mobile-dock-enabled { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .mobile-dock {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .2rem;
+    padding: .4rem .5rem calc(.4rem + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(18, 13, 31, .96);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, .24);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .mobile-dock a,
+  .mobile-dock button {
+    display: flex;
+    min-width: 0;
+    min-height: 54px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .2rem;
+    padding: .25rem .15rem;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: rgba(243, 239, 250, .76);
+    font: 700 .7rem/1.1 var(--font-body);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .mobile-dock svg { width: 21px; height: 21px; }
+  .mobile-dock a:hover,
+  .mobile-dock button:hover,
+  .mobile-dock [aria-current="page"] { background: rgba(255, 255, 255, .09); color: #fff; }
+  .mobile-dock a:focus-visible,
+  .mobile-dock button:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
+  .mobile-dock-enabled .nav-toggle { display: none; }
+  .mobile-dock-enabled .nav.is-open { max-height: calc(100dvh - 140px); }
+  .mobile-dock-enabled .wa-float { display: none; }
+}
+
 @media (max-width: 560px) {
   .tiles { grid-template-columns: 1fr; }
   .tile--big, .tile--wide { grid-column: auto; }
@@ -601,9 +658,9 @@ textarea:focus-visible { outline-offset: 1px; border-color: transparent; }
 @media (max-width: 560px) {
   .wrap { width: calc(100% - 2rem); }
   .nav-toggle { padding-inline: .7rem; }
-  .hero { padding-block: 2.5rem 3rem; }
+  .hero { padding-block: 3rem 3.5rem; }
   .hero-grid { gap: 2rem; }
-  .hero-lead { margin-top: 1rem; font-size: 1.05rem; }
+  .hero-lead { margin-top: 1rem; font-size: 1.1rem; }
   .hero-actions { display: grid; grid-template-columns: 1fr; gap: .65rem; margin-top: 1.4rem; }
   .hero-actions > .btn { width: 100%; min-height: 48px; }
   .hero-address { font-size: .92rem; }
@@ -617,7 +674,7 @@ textarea:focus-visible { outline-offset: 1px; border-color: transparent; }
   .coupon-offer__text { font-size: .85rem; }
   .coupon-offer__actions .btn { width: 100%; }
 
-  .section { padding-block: 3rem; }
+  .section { padding-block: 3.25rem; }
   .section-head { margin-bottom: 1.75rem; }
   .tile { min-height: 280px; padding: 1.15rem; border-radius: 22px; }
   .tile--big h3 { font-size: clamp(2.2rem, 9vw, 3rem); }

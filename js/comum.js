@@ -69,18 +69,29 @@ if (avisoCampanha && fecharAvisoCampanha) {
 // Menu no celular
 const botaoMenu = document.querySelector('.nav-toggle');
 const menu = document.getElementById('menu');
+const botoesAtalhoMenu = document.querySelectorAll('[data-dock-menu]');
 
 if (botaoMenu && menu) {
-  botaoMenu.addEventListener('click', () => {
+  const alternarMenu = () => {
     const aberto = menu.classList.toggle('is-open');
     botaoMenu.setAttribute('aria-expanded', String(aberto));
-  });
+    botoesAtalhoMenu.forEach((botao) => {
+      botao.setAttribute('aria-expanded', String(aberto));
+      botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+    });
+  };
+  botaoMenu.addEventListener('click', alternarMenu);
+  botoesAtalhoMenu.forEach((botao) => botao.addEventListener('click', alternarMenu));
 
   // Fecha o menu ao escolher um link
   menu.querySelectorAll('a').forEach((a) => {
     a.addEventListener('click', () => {
       menu.classList.remove('is-open');
       botaoMenu.setAttribute('aria-expanded', 'false');
+      botoesAtalhoMenu.forEach((botao) => {
+        botao.setAttribute('aria-expanded', 'false');
+        botao.setAttribute('aria-label', 'Abrir menu');
+      });
     });
   });
 }
