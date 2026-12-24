@@ -70,29 +70,54 @@ if (avisoCampanha && fecharAvisoCampanha) {
 const botaoMenu = document.querySelector('.nav-toggle');
 const menu = document.getElementById('menu');
 const botoesAtalhoMenu = document.querySelectorAll('[data-dock-menu]');
+const botoesFecharMenu = document.querySelectorAll('[data-close-menu]');
 
 if (botaoMenu && menu) {
+  let posicaoScrollMenu = 0;
+  const sincronizarEstadoMenu = (aberto) => {
+    if (aberto) {
+      posicaoScrollMenu = window.scrollY;
+      document.body.style.top = `-${posicaoScrollMenu}px`;
+    } else {
+      document.body.style.top = '';
+    }
+    document.documentElement.classList.toggle('menu-aberto', aberto);
+    document.body.classList.toggle('menu-aberto', aberto);
+    if (!aberto) window.scrollTo(0, posicaoScrollMenu);
+  };
+
   const alternarMenu = () => {
     const aberto = menu.classList.toggle('is-open');
+    sincronizarEstadoMenu(aberto);
     botaoMenu.setAttribute('aria-expanded', String(aberto));
     botoesAtalhoMenu.forEach((botao) => {
       botao.setAttribute('aria-expanded', String(aberto));
       botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
     });
   };
+  const fecharMenu = () => {
+    menu.classList.remove('is-open');
+    sincronizarEstadoMenu(false);
+    botaoMenu.setAttribute('aria-expanded', 'false');
+    botoesAtalhoMenu.forEach((botao) => {
+      botao.setAttribute('aria-expanded', 'false');
+      botao.setAttribute('aria-label', 'Abrir menu');
+    });
+  };
   botaoMenu.addEventListener('click', alternarMenu);
   botoesAtalhoMenu.forEach((botao) => botao.addEventListener('click', alternarMenu));
+  botoesFecharMenu.forEach((botao) => botao.addEventListener('click', fecharMenu));
 
   // Fecha o menu ao escolher um link
   menu.querySelectorAll('a').forEach((a) => {
     a.addEventListener('click', () => {
-      menu.classList.remove('is-open');
-      botaoMenu.setAttribute('aria-expanded', 'false');
-      botoesAtalhoMenu.forEach((botao) => {
-        botao.setAttribute('aria-expanded', 'false');
-        botao.setAttribute('aria-label', 'Abrir menu');
-      });
+      fecharMenu();
     });
+  });
+
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key !== 'Escape' || !menu.classList.contains('is-open')) return;
+    fecharMenu();
   });
 }
 
