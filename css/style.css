@@ -640,16 +640,16 @@ body.menu-aberto .nav.is-open { touch-action: pan-y; overscroll-behavior: contai
   .mobile-dock svg { width: 21px; height: 21px; }
   .mobile-dock a:hover,
   .mobile-dock button:hover,
-  .mobile-dock [aria-current="page"] { background: rgba(255, 255, 255, .09); color: #fff; }
+  .mobile-dock [aria-current="page"],
+  .mobile-dock button[aria-expanded="true"] { background: rgba(255, 255, 255, .09); color: #fff; }
   .mobile-dock a:focus-visible,
   .mobile-dock button:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
   .mobile-dock-enabled .nav-toggle { display: none; }
-  .mobile-dock-enabled.menu-aberto .mobile-dock { display: none; }
   .mobile-dock-enabled .nav.is-open {
     position: fixed;
-    inset: 0;
+    inset: calc(72px + env(safe-area-inset-top)) 0 calc(72px + env(safe-area-inset-bottom));
     z-index: 45;
-    max-height: 100dvh;
+    max-height: calc(100dvh - 144px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     padding: calc(1rem + env(safe-area-inset-top)) 1.25rem calc(1rem + env(safe-area-inset-bottom));
     overflow-y: auto;
     overscroll-behavior: contain;
