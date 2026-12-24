@@ -70,7 +70,6 @@ if (avisoCampanha && fecharAvisoCampanha) {
 const botaoMenu = document.querySelector('.nav-toggle');
 const menu = document.getElementById('menu');
 const botoesAtalhoMenu = document.querySelectorAll('[data-dock-menu]');
-const botoesFecharMenu = document.querySelectorAll('[data-close-menu]');
 
 if (botaoMenu && menu) {
   let posicaoScrollMenu = 0;
@@ -106,7 +105,6 @@ if (botaoMenu && menu) {
   };
   botaoMenu.addEventListener('click', alternarMenu);
   botoesAtalhoMenu.forEach((botao) => botao.addEventListener('click', alternarMenu));
-  botoesFecharMenu.forEach((botao) => botao.addEventListener('click', fecharMenu));
 
   // Fecha o menu ao escolher um link
   menu.querySelectorAll('a').forEach((a) => {

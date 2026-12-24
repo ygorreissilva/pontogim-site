@@ -209,7 +209,6 @@ ul, ol { padding: 0; list-style: none; }
 .nav-login:hover { background: rgba(255, 255, 255, .08); }
 .nav-login:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .nav-login[hidden] { display: none; }
-.nav-mobile-head { display: none; }
 
 .nav-toggle {
   display: none;
@@ -558,7 +557,14 @@ textarea:focus-visible { outline-offset: 1px; border-color: transparent; }
 .mobile-dock { display: none; }
 html.menu-aberto { overflow: hidden; overscroll-behavior: none; }
 body.menu-aberto { position: fixed; inset-inline: 0; width: 100%; overflow: hidden; overscroll-behavior: none; }
-body.menu-aberto .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; }
+body.menu-aberto .site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  background: rgba(18, 13, 31, .82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
 body.menu-aberto .nav.is-open { touch-action: pan-y; overscroll-behavior: contain; }
 
 /* ---------- Responsivo ---------- */
@@ -647,39 +653,18 @@ body.menu-aberto .nav.is-open { touch-action: pan-y; overscroll-behavior: contai
   .mobile-dock button:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
   .mobile-dock-enabled .nav-toggle { display: none; }
   .mobile-dock-enabled .nav.is-open {
-    position: fixed;
-    inset: calc(72px + env(safe-area-inset-top)) 0 0;
+    position: absolute;
+    inset: 100% 0 auto;
     z-index: 45;
-    max-height: calc(100dvh - 72px - env(safe-area-inset-top));
+    height: calc(100dvh - 72px);
+    max-height: none;
     padding: calc(1rem + env(safe-area-inset-top)) 1.25rem calc(1rem + env(safe-area-inset-bottom));
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--ink);
     touch-action: pan-y;
   }
-  .mobile-dock-enabled.menu-aberto .mobile-dock { background: var(--ink); }
-  .mobile-dock-enabled .nav.is-open .nav-mobile-head {
-    display: flex;
-    min-height: 54px;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: .25rem;
-    color: #fff;
-    font-size: 1.2rem;
-    font-weight: 800;
-  }
-  .mobile-dock-enabled .nav-mobile-head button {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: transparent;
-    color: #fff;
-    font: 400 1.8rem/1 var(--font-body);
-  }
+  .mobile-dock-enabled.menu-aberto .mobile-dock { z-index: 70; background: var(--ink); }
   .mobile-dock-enabled .wa-float { display: none; }
 }
 
