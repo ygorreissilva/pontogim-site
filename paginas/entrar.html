@@ -29,6 +29,25 @@
         <h1>Entre para continuar</h1>
         <p>Use a sua conta Google ou o seu e-mail para acessar o site da Ponto GIM.</p>
         <p class="slogan">Sua ideia, nossa arte, sua personalidade!</p>
+        <aside class="coupon-offer coupon-offer--login" aria-label="Oferta de 15% de desconto na primeira encomenda">
+          <div class="coupon-offer__badge" aria-hidden="true"><span>15%</span><small>OFF</small></div>
+          <div class="coupon-offer__content">
+            <h2 class="coupon-offer__title">
+              <svg class="coupon-offer__gift" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 7v14M12 7H8.5a2.5 2.5 0 1 1 2.5-2.5V7Zm0 0h3.5a2.5 2.5 0 1 0-2.5-2.5V7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Um presente de boas-vindas
+            </h2>
+            <p class="coupon-offer__text">Na sua primeira encomenda personalizada.</p>
+            <div class="coupon-offer__code">
+              <strong id="codigo-cupom">BEMVINDO15</strong>
+              <button class="coupon-copy" type="button" data-coupon-copy aria-label="Copiar cupom BEMVINDO15">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span>Copiar</span>
+              </button>
+            </div>
+            <span class="coupon-copy-status" id="coupon-copy-status" aria-live="polite" hidden></span>
+            <p class="coupon-offer__text coupon-offer__hint">Crie sua conta e mostre o cupom no WhatsApp.</p>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -46,7 +65,7 @@
 
         <div class="abas" role="tablist" aria-label="Escolha como continuar">
           <button class="aba" type="button" role="tab" id="aba-entrar" data-modo="entrar" aria-selected="true" aria-controls="form-login">Entrar</button>
-          <button class="aba" type="button" role="tab" id="aba-criar" data-modo="criar" aria-selected="false" aria-controls="form-login" tabindex="-1">Criar conta</button>
+          <button class="aba" type="button" role="tab" id="aba-criar" data-modo="criar" aria-selected="false" aria-controls="form-login" tabindex="-1"><span>Criar conta</span><span class="aba-oferta">15% OFF</span></button>
         </div>
 
         <button class="btn-google" type="button" id="btn-google">

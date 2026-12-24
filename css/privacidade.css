@@ -49,3 +49,11 @@
 @media (max-width: 960px) {
   .doc-head-mascote { display: none; }
 }
+
+@media (max-width: 560px) {
+  .doc-head { padding: 2.5rem 0 2rem; }
+  .doc-head h1 { font-size: clamp(2.35rem, 10vw, 3rem); }
+  .doc-head p { font-size: 1rem; }
+  .documento { padding: 2rem 0 3rem; }
+  .doc-corpo h2 { margin-top: 1.8rem; font-size: 1.25rem; }
+}

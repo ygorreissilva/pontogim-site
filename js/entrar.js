@@ -23,9 +23,26 @@ const botaoGoogle = document.getElementById('btn-google');
 const botaoEsqueci = document.getElementById('btn-esqueci');
 const linhaEsqueci = document.getElementById('linha-esqueci');
 const mensagem = document.getElementById('mensagem');
+const botaoCopiarCupom = document.querySelector('[data-coupon-copy]');
+const statusCupom = document.getElementById('coupon-copy-status');
 
 let modo = 'entrar';
 let ocupado = false;
+
+botaoCopiarCupom?.addEventListener('click', async () => {
+  const codigo = document.getElementById('codigo-cupom')?.textContent.trim();
+  if (!codigo || !statusCupom) return;
+
+  try {
+    await navigator.clipboard.writeText(codigo);
+    statusCupom.hidden = false;
+    statusCupom.textContent = 'Cupom copiado!';
+    botaoCopiarCupom.querySelector('span').textContent = 'Copiado';
+  } catch {
+    statusCupom.hidden = false;
+    statusCupom.textContent = 'Não foi possível copiar. Selecione o código e copie.';
+  }
+});
 
 /* ---------- Mensagens ---------- */
 function mostrarMensagem(tipo, texto) {

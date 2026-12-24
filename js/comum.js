@@ -58,6 +58,14 @@ function ligarImagensOpcionais(escopo) {
 ligarWhatsApp();
 ligarImagensOpcionais();
 
+const avisoCampanha = document.querySelector('.campaign');
+const fecharAvisoCampanha = avisoCampanha?.querySelector('.campaign-close');
+if (avisoCampanha && fecharAvisoCampanha) {
+  fecharAvisoCampanha.addEventListener('click', () => {
+    avisoCampanha.hidden = true;
+  });
+}
+
 // Menu no celular
 const botaoMenu = document.querySelector('.nav-toggle');
 const menu = document.getElementById('menu');

@@ -96,19 +96,45 @@ ul, ol { padding: 0; list-style: none; }
 .btn--dark { background: var(--ink); color: #fff; }
 .btn--outline-dark { border-color: var(--ink); color: var(--ink); }
 .btn--outline-dark:hover { background: rgba(18, 13, 31, .06); }
-.btn--small { padding: .65rem 1.1rem; font-size: .95rem; }
+.btn--small { min-height: 44px; padding: .65rem 1.1rem; font-size: .95rem; }
 .btn--full { width: 100%; }
 
 /* ---------- Faixa de campanha ---------- */
 .campaign {
   background: var(--grad);
   color: var(--ink);
-  text-align: center;
-  padding: .55rem 1rem;
   font-weight: 600;
   font-size: .95rem;
 }
+.campaign-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: min(1440px, 100% - 3rem);
+  min-height: 3.5rem;
+  margin-inline: auto;
+  padding-block: .45rem;
+}
+.campaign p { flex: 1; margin: 0; }
 .campaign a { font-weight: 800; margin-left: .35rem; }
+.campaign-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font: 400 2rem/1 var(--font-body);
+  cursor: pointer;
+  transition: background-color .15s ease;
+}
+.campaign-close:hover { background: rgba(255, 255, 255, .16); }
+.campaign-close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 /* ---------- Cabeçalho ---------- */
 .site-header {
@@ -164,9 +190,30 @@ ul, ol { padding: 0; list-style: none; }
   opacity: .88;
 }
 .nav a:not(.btn):hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+.nav-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: .55rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: 700 .95rem var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+.nav-login:hover { background: rgba(255, 255, 255, .08); }
+.nav-login:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.nav-login[hidden] { display: none; }
 
 .nav-toggle {
   display: none;
+  min-width: 44px;
+  min-height: 44px;
   padding: .55rem 1rem;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -214,6 +261,48 @@ ul, ol { padding: 0; list-style: none; }
   color: rgba(243, 239, 250, .65);
 }
 .hero-address a { color: #fff; font-weight: 600; }
+
+/* Oferta de boas-vindas ligada ao estado de autenticação */
+.coupon-offer {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 1.35rem;
+  padding: 1.25rem 1.35rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 24px;
+  background:
+    radial-gradient(22rem 15rem at 100% 0%, rgba(123, 63, 242, .24), transparent 70%),
+    linear-gradient(115deg, rgba(255, 138, 31, .12), rgba(255, 61, 139, .1) 52%, rgba(46, 107, 255, .13));
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .16);
+}
+.coupon-offer__badge {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: clamp(100px, 12vw, 140px);
+  min-height: 116px;
+  padding: .8rem;
+  border-radius: 20px;
+  background: var(--grad);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), 0 8px 24px rgba(255, 61, 139, .16);
+}
+.coupon-offer__badge span { font: 400 clamp(2.3rem, 4vw, 3.4rem)/.9 var(--font-display); }
+.coupon-offer__badge small { margin-top: .45rem; font-size: .78rem; font-weight: 800; letter-spacing: .18em; }
+.coupon-offer__content { min-width: 0; }
+.coupon-offer__eyebrow { margin: 0 0 .3rem; color: var(--orange); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.coupon-offer__title { font: 400 clamp(1.35rem, 2.4vw, 1.9rem)/1.06 var(--font-display); text-transform: uppercase; }
+.coupon-offer__code { display: flex; align-items: center; gap: .65rem; width: fit-content; max-width: 100%; margin-top: .7rem; padding: .48rem .75rem; border: 1px dashed rgba(243, 239, 250, .48); border-radius: 10px; }
+.coupon-offer__code span { color: rgba(243, 239, 250, .72); font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.coupon-offer__code strong { color: #fff; font-size: 1.04rem; letter-spacing: .08em; }
+.coupon-offer__text { margin-top: .55rem; color: rgba(243, 239, 250, .78); font-size: .88rem; line-height: 1.4; }
+.coupon-offer__actions { margin-top: .75rem; }
+.coupon-offer__actions .btn { min-height: 44px; }
+.coupon-offer [hidden] { display: none; }
 
 /* ---------- Montador de caneca ---------- */
 .builder {
@@ -476,7 +565,7 @@ textarea:focus-visible { outline-offset: 1px; border-color: transparent; }
   .steps { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .nav-toggle { display: inline-block; }
   .nav {
     display: none;
@@ -490,6 +579,7 @@ textarea:focus-visible { outline-offset: 1px; border-color: transparent; }
     border-bottom: 1px solid var(--line);
   }
   .nav.is-open { display: flex; }
+  .nav { max-height: calc(100vh - 68px); overflow-y: auto; overscroll-behavior: contain; }
   .nav a:not(.btn) { padding: .9rem 0; border-bottom: 1px solid var(--line); }
   .nav .btn { margin-top: 1rem; }
   .wa-float { display: inline-flex; }
@@ -503,6 +593,49 @@ textarea:focus-visible { outline-offset: 1px; border-color: transparent; }
   .row { grid-template-columns: 1fr; }
   .builder { padding: 1.1rem; border-radius: 24px; }
   .campaign { font-size: .88rem; }
+  .campaign-inner { width: calc(100% - 1.25rem); gap: .35rem; }
+  .campaign-close { width: 2.25rem; height: 2.25rem; }
+}
+
+/* Ajustes de leitura e toque em telas pequenas */
+@media (max-width: 560px) {
+  .wrap { width: calc(100% - 2rem); }
+  .nav-toggle { padding-inline: .7rem; }
+  .hero { padding-block: 2.5rem 3rem; }
+  .hero-grid { gap: 2rem; }
+  .hero-lead { margin-top: 1rem; font-size: 1.05rem; }
+  .hero-actions { display: grid; grid-template-columns: 1fr; gap: .65rem; margin-top: 1.4rem; }
+  .hero-actions > .btn { width: 100%; min-height: 48px; }
+  .hero-address { font-size: .92rem; }
+  .coupon-offer { grid-template-columns: 72px minmax(0, 1fr); gap: .8rem; padding: .9rem; border-radius: 20px; }
+  .coupon-offer__badge { width: 72px; min-height: 88px; padding: .4rem; border-radius: 15px; }
+  .coupon-offer__badge span { font-size: 2rem; }
+  .coupon-offer__badge small { font-size: .65rem; }
+  .coupon-offer__title { font-size: 1.2rem; }
+  .coupon-offer__code { gap: .45rem; padding: .4rem .55rem; }
+  .coupon-offer__code strong { font-size: .92rem; }
+  .coupon-offer__text { font-size: .85rem; }
+  .coupon-offer__actions .btn { width: 100%; }
+
+  .section { padding-block: 3rem; }
+  .section-head { margin-bottom: 1.75rem; }
+  .tile { min-height: 280px; padding: 1.15rem; border-radius: 22px; }
+  .tile--big h3 { font-size: clamp(2.2rem, 9vw, 3rem); }
+  .tile-body { max-width: none; }
+
+  .builder { padding: 1rem; border-radius: 22px; }
+  input[type="text"], input[type="number"], select, textarea { min-height: 48px; }
+  .swatch span { width: 44px; height: 44px; }
+  .pill span { display: flex; align-items: center; min-height: 44px; }
+  .info-card { padding: 1.15rem; border-radius: 20px; }
+  .contact-list dd { font-size: 1.1rem; overflow-wrap: anywhere; }
+  .contact-cta p { font-size: 1.08rem; }
+  .wa-float {
+    right: calc(.75rem + env(safe-area-inset-right));
+    bottom: calc(.75rem + env(safe-area-inset-bottom));
+    min-height: 48px;
+  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -702,4 +835,29 @@ html.auth-pendente body { visibility: hidden; }
 .mug-3d-controls p { font-size: .86rem; color: rgba(243,239,250,.68); }
 @media (max-width: 560px) {
   .mug-3d-viewport { height: 300px; }
+}
+
+@media (max-width: 560px) {
+  .hero-title-row { display: flex; align-items: center; gap: .75rem; }
+  .hero-title-row .hero-mascote {
+    position: static;
+    flex: 0 0 clamp(72px, 22vw, 100px);
+    grid-column: auto;
+    grid-row: auto;
+    width: clamp(72px, 22vw, 100px);
+    height: auto;
+    max-width: 100%;
+    transform: none;
+  }
+  .hero-title-row h1 {
+    grid-column: auto;
+    min-width: 0;
+    max-width: none;
+    font-size: clamp(2.25rem, 10vw, 3rem);
+    line-height: 1.02;
+  }
+  .tile:not(.tile--big):not(.tile--half) { min-height: 300px; }
+  .tile--big { min-height: 330px; }
+  .tile--half { min-height: 270px; }
+  .campaign-close { width: 44px; height: 44px; }
 }

@@ -19,10 +19,13 @@
 <body>
 
   <!-- Faixa de campanha: troque o texto a cada data comemorativa -->
-  <div class="campaign">
-    <p>Natal chegando: encomende cedo e garanta o seu prazo.
-      <a href="https://wa.me/5521997437808" data-wa="Oi! Vim pelo site e quero encomendar presentes de Natal.">Falar no WhatsApp</a>
-    </p>
+  <div class="campaign" role="region" aria-label="Aviso da loja">
+    <div class="campaign-inner">
+      <p>Natal chegando: encomende cedo e garanta o seu prazo.
+        <a href="https://wa.me/5521997437808" data-wa="Oi! Vim pelo site e quero encomendar presentes de Natal.">Falar no WhatsApp</a>
+      </p>
+      <button class="campaign-close" type="button" aria-label="Fechar aviso" title="Fechar aviso">&times;</button>
+    </div>
   </div>
 
   <header class="site-header">
@@ -42,9 +45,8 @@
         <a href="#prazos">Prazos</a>
         <a href="#sobre">Quem somos</a>
         <a href="#contato">Contato</a>
-        <a href="paginas/entrar.html" data-auth-link hidden>Entrar</a>
-        <a class="btn btn--primary btn--small" href="https://wa.me/5521997437808" data-wa="Oi! Vim pelo site da Ponto GIM e queria fazer um pedido.">WhatsApp</a>
       </nav>
+      <a class="nav-login" href="paginas/entrar.html" data-auth-link hidden>Entrar</a>
     </div>
   </header>
 
